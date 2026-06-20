@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Maya: Eksplorasi Flora Nusantara</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+        body {
+            background-color: #0d1f14;
+            color: #2d3748;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* Container Utama 16:9 Tangguh Tanpa Scroll */
+        .lab-window {
+            width: 100vw;
+            height: 56.25vw; /* 16:9 ratio */
+            max-height: 100vh;
+            max-width: 177.78vh; /* 16:9 ratio */
+            background-color: #f7fafc;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+        }
+        
+        /* HEADER */
+        header {
+            height: 10%;
+            background: linear-gradient(135deg, #1b4332, #2d6a4f);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+        .logo-title h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-title span {
+            font-size: 0.8rem;
+            background-color: #52b788;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        /* TABS NAVIGATION */
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            height: 100%;
+            align-items: flex-end;
+        }
+        .tab-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #d8f3dc;
+            border: none;
+            padding: 8px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+            transition: all 0.2s ease;
+            height: 80%;
+            display: flex;
+            align-items: center;
+        }
+        .tab-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .tab-btn.active {
+            background-color: #f7fafc;
+            color: #1b4332;
+            height: 90%;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* WORKSPACE */
+        .workspace {
+            height: 78%;
+            width: 100%;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .tab-content {
+            display: none;
+            width: 100%;
+            height: 100%;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* TAB 1: TEORI */
+        .teori-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            height: 100%;
+        }
+        .teori-card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid #2d6a4f;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .teori-card h3 {
+            color: #1b4332;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 4px;
+        }
+        .teori-card p {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+        .teori-card ul {
+            font-size: 0.85rem;
+            padding-left: 18px;
+            color: #2d3748;
+        }
+        .teori-card li {
+            margin-bottom: 4px;
+        }
+        .zone-badge {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        /* TAB 2: PROSEDUR */
+        .prosedur-container {
+            background: white;
+            border-radius: 8px;
+            height: 100%;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .prosedur-header h2 {
+            color: #1b4332;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .steps-box {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 10px;
+        }
+        .step-card {
+            background: #f8f9fa;
+            border: 1px dashed #cbd5e0;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: center;
+            position: relative;
+        }
+        .step-num {
+            width: 32px;
+            height: 32px;
+            background-color: #2d6a4f;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 12px auto;
+        }
+        .step-card p {
+            font-size: 0.85rem;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+
+        /* TAB 3: SIMULASI */
+        .simulasi-layout {
+            display: grid;
+            grid-template-columns: 72% 26%;
+            gap: 2%;
+            height: 100%;
+        }
+        .map-panel {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            padding: 12px;
+        }
+        .map-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1b4332;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .map-svg-container {
+            flex-grow: 1;
+            position: relative;
+            background: #edf2f7;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        /* Wilayah Drop Zones di Peta */
+        .drop-zones-layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: grid;
+            grid-template-columns: 35% 30% 35%;
+            z-index: 2;
+        }
+        .zone {
+            border: 2px dashed rgba(45, 106, 79, 0.2);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+        .zone:hover {
+            background-color: rgba(45, 106, 79, 0.03);
+        }
+        .zone.dragover {
+            background-color: rgba(82, 183, 136, 0.15);
+            border-color: #2d6a4f;
+        }
+        .zone-label {
+            background: rgba(27, 67, 50, 0.85);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+        }
+        .line-wallace {
+            position: absolute;
+            left: 35%; top: 0; bottom: 0;
+            border-left: 2px dashed #e53e3e;
+            z-index: 3;
+        }
+        .line-wallace::after {
+            content: 'Garis Wallace';
+            position: absolute;
+            top: 10px; left: 4px;
+            color: #e53e3e; font-size: 0.65rem; font-weight: bold;
+            background: rgba(255,255,255,0.8); padding: 1px 4px; border-radius: 3px;
+        }
+        .line-weber {
+            position: absolute;
+            left: 65%; top: 0; bottom: 0;
+            border-left: 2px dashed #dd6b20;
+            z-index: 3;
+        }
+        .line-weber::after {
+            content: 'Garis Weber';
+            position: absolute;
+            top: 10px; left: 4px;
+            color: #dd6b20; font-size: 0.65rem; font-weight: bold;
+            background: rgba(255,255,255,0.8); padding: 1px 4px; border-radius: 3px;
+        }
+        
+        /* Stylized SVG Map Elements */
+        .map-bg-svg {
+            width: 100%; height: 100%; position: absolute; top:0; left:0; pointer-events: none; opacity: 0.7;
+        }
+
+        /* Herbarium Panel (Right side) */
+        .herbarium-panel {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .herbarium-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1b4332;
+            margin-bottom: 10px;
+            text-align: center;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 6px;
+        }
+        .flora-pool {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            flex-grow: 1;
+            align-content: start;
+        }
+        .flora-item {
+            background: #f8fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+            cursor: grab;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .flora-item:active { cursor: grabbing; }
+        .flora-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+            border-color: #52b788;
+        }
+        .flora-icon {
+            width: 40px; height: 40px;
+            background-color: #e2e8f0;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+        }
+        .flora-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        /* Dropped items inside zones */
+        .dropped-flora-container {
+            position: absolute;
+            top: 20%; left: 10%; right: 10%; bottom: 35%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-content: start;
+            pointer-events: none;
+        }
+        .dropped-badge {
+            background: white;
+            border: 1px solid #52b788;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: flex; align-items: center; gap: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        /* TAB 4: LKPD */
+        .lkpd-container {
+            background: white;
+            border-radius: 8px;
+            height: 100%;
+            padding: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .lkpd-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        .lkpd-table th {
+            background-color: #2d6a4f;
+            color: white;
+            padding: 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .lkpd-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .lkpd-table tr:nth-child(even) { background-color: #f8fafc; }
+        
+        .lkpd-select {
+            width: 100%;
+            padding: 4px;
+            border-radius: 4px;
+            border: 1px solid #cbd5e0;
+            font-size: 0.75rem;
+            outline: none;
+            background-color: white;
+        }
+        .lkpd-select:focus { border-color: #2d6a4f; }
+        
+        .feedback-cell {
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-align: center;
+        }
+        .status-correct { color: #38a169; }
+        .status-incorrect { color: #e53e3e; }
+
+        .lkpd-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #edf2f7;
+            padding-top: 10px;
+        }
+        .lkpd-score {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #1b4332;
+        }
+        .btn-check {
+            background-color: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-check:hover { background-color: #1b4332; }
+
+        /* TAB 5: PENGEMBANG */
+        .dev-container {
+            background: white;
+            border-radius: 8px;
+            height: 100%;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dev-card {
+            text-align: center;
+            max-width: 500px;
+        }
+        .dev-avatar {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, #52b788, #2d6a4f);
+            color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; margin: 0 auto 16px auto;
+            box-shadow: 0 4px 10px rgba(45,106,79,0.3);
+        }
+        .dev-card h2 { color: #1b4332; font-size: 1.4rem; margin-bottom: 6px;}
+        .dev-card h4 { color: #52b788; font-size: 0.95rem; margin-bottom: 12px; font-weight: 600;}
+        .dev-card p { color: #718096; font-size: 0.85rem; line-height: 1.5; }
+
+        /* FOOTER CONTROLS */
+        footer {
+            height: 12%;
+            background-color: #edf2f7;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 10;
+        }
+        .footer-left {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn-footer {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #cbd5e0;
+            transition: all 0.2s ease;
+        }
+        .btn-reset {
+            background-color: #fff5f5;
+            color: #c53030;
+            border-color: #feb2b2;
+        }
+        .btn-reset:hover {
+            background-color: #fff0f0;
+            border-color: #fc8181;
+            box-shadow: 0 2px 4px rgba(229,62,62,0.1);
+        }
+        .btn-audio {
+            background-color: white;
+            color: #4a5568;
+        }
+        .live-score-box {
+            background-color: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #2d3748;
+        }
+        .live-score-box span {
+            color: #2d6a4f;
+            font-size: 1rem;
+        }
+
+        /* Toast Popup Notifikasi */
+        .toast {
+            position: absolute;
+            bottom: 14%;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #2d3748;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+            opacity: 0;
+            pointer-events: none;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lab-window">
+        <!-- HEADER & TABS -->
+        <header>
+            <div class="logo-title">
+                <h1>Jelajah Flora Nusantara <span>Fase F</span></h1>
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('teori')">Teori</button>
+                <button class="tab-btn" onclick="switchTab('prosedur')">Prosedur</button>
+                <button class="tab-btn" onclick="switchTab('simulasi')">Simulasi</button>
+                <button class="tab-btn" onclick="switchTab('lkpd')">LKPD</button>
+                <button class="tab-btn" onclick="switchTab('pengembang')">Pengembang</button>
+            </nav>
+        </header>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="workspace">
+            
+            <!-- TAB 1: TEORI -->
+            <div id="tab-teori" class="tab-content active">
+                <div class="teori-grid">
+                    <div class="teori-card">
+                        <div>
+                            <h3>1. Zona Asiatis (Barat)</h3>
+                            <p>Dibatasi oleh <strong>Garis Wallace</strong>. Meliputi Sumatera, Jawa, Bali, dan Kalimantan.</p>
+                            <p><strong>Karakteristik:</strong> Curah hujan sangat tinggi, didominasi hutan hujan tropis lebat, pohon tinggi besar, heterogen, serta kaya akan tumbuhan epifit dan parasit.</p>
+                            <ul>
+                                <li>Genus <em>Rafflesia</em> (Parasit obligat)</li>
+                                <li>Kantong Semar (Insektivora)</li>
+                                <li>Meranti-merantian (Dipterocarpaceae)</li>
+                            </ul>
+                        </div>
+                        <span class="zone-badge">Tipe Asiatis</span>
+                    </div>
+                    <div class="teori-card">
+                        <div>
+                            <h3>2. Zona Peralihan / Wallacea</h3>
+                            <p>Berada di antara <strong>Garis Wallace & Weber</strong>. Meliputi Sulawesi, Maluku, dan Nusa Tenggara.</p>
+                            <p><strong>Karakteristik:</strong> Iklim cenderung lebih kering dengan curah hujan lebih rendah. Didominasi oleh vegetasi sabana, hutan gugur, dan flora endemik yang bernilai ekonomis tinggi.</p>
+                            <ul>
+                                <li>Pohon Cendana (Santalum album)</li>
+                                <li>Kayu Eboni / Arang (Sulawesi)</li>
+                                <li>Anggrek Serat</li>
+                            </ul>
+                        </div>
+                        <span class="zone-badge" style="background-color:#fff3cd; color:#856404;">Tipe Peralihan</span>
+                    </div>
+                    <div class="teori-card">
+                        <div>
+                            <h3>3. Zona Australis (Timur)</h3>
+                            <p>Dibatasi di sisi barat oleh <strong>Garis Weber</strong>. Meliputi wilayah Papua dan sekitarnya.</p>
+                            <p><strong>Karakteristik:</strong> Memiliki kemiripan karakteristik biogeografi dengan benua Australia. Didominasi pohon berdaun kecil, ekaliptus, serta hutan sagu di dataran rendah basah.</p>
+                            <ul>
+                                <li>Pohon Matoa (Pometia pinnata)</li>
+                                <li>Tanaman Sagu (Metroxylon sagu)</li>
+                                <li>Pohon Ekaliptus / Kayu Putih</li>
+                            </ul>
+                        </div>
+                        <span class="zone-badge" style="background-color:#cfe2ff; color:#084298;">Tipe Australis</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: PROSEDUR -->
+            <div id="tab-prosedur" class="tab-content">
+                <div class="prosedur-container">
+                    <div class="prosedur-header">
+                        <h2>Langkah Praktikum Virtual</h2>
+                        <p style="color:#718096; font-size:0.85rem;">Ikuti langkah-langkah di bawah ini secara runut untuk menyelesaikan modul biodiversitas:</p>
+                    </div>
+                    <div class="steps-box">
+                        <div class="step-card">
+                            <div class="step-num">1</div>
+                            <p>Pelajari karakteristik biogeografi flora Indonesia pada menu <strong>Tab Teori</strong>.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">2</div>
+                            <p>Buka <strong>Tab Simulasi</strong>, lalu seret (<em>drag</em>) spesimen tanaman dari Kotak Herbarium ke peta.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">3</div>
+                            <p>Letakkan flora pada zona sebaran yang tepat (Asiatis / Peralihan / Australis). Jika salah, flora akan kembali.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">4</div>
+                            <p>Buka <strong>Tab LKPD</strong>, lengkapi tabel analisis adaptasi morfologi & status IUCN, kemudian klik Cek Jawaban.</p>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <button class="btn-check" onclick="switchTab('simulasi')">Mulai Simulasi →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SIMULASI -->
+            <div id="tab-simulasi" class="tab-content">
+                <div class="simulasi-layout">
+                    <!-- Peta Panel -->
+                    <div class="map-panel">
+                        <div class="map-title">Peta Pembagian Biogeografi Flora Indonesia</div>
+                        <div class="map-svg-container">
+                            <!-- Garis Imajiner -->
+                            <div class="line-wallace"></div>
+                            <div class="line-weber"></div>
+                            
+                            <!-- Stylized Background SVG Maps -->
+                            <svg class="map-bg-svg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Asiatis Barat Map Block -->
+                                <path d="M50,80 L220,80 L260,200 L200,320 L50,250 Z" fill="#c6f6d5" stroke="#68d391" stroke-width="2"/>
+                                <text x="110" y="180" fill="#22543d" font-weight="bold" font-size="14">ZONA BARAT</text>
+                                
+                                <!-- Peralihan Tengah Map Block -->
+                                <path d="M285,100 L480,90 L500,340 L285,340 Z" fill="#feebc8" stroke="#fbd38d" stroke-width="2"/>
+                                <text x="340" y="180" fill="#744210" font-weight="bold" font-size="14">PERALIHAN</text>
+                                
+                                <!-- Australis Timur Map Block -->
+                                <path d="M530,120 L760,110 L760,320 L530,300 Z" fill="#bee3f8" stroke="#90cdf4" stroke-width="2"/>
+                                <text x="600" y="180" fill="#2a4365" font-weight="bold" font-size="14">ZONA TIMUR</text>
+                            </svg>
+
+                            <!-- Drop Zones (Overlays) -->
+                            <div class="drop-zones-layer">
+                                <div class="zone" id="zone-asiatis" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="handleDrop(event, 'asiatis')">
+                                    <div class="dropped-flora-container" id="container-asiatis"></div>
+                                    <div class="zone-label">Drop Zone Asiatis</div>
+                                </div>
+                                <div class="zone" id="zone-peralihan" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="handleDrop(event, 'peralihan')">
+                                    <div class="dropped-flora-container" id="container-peralihan"></div>
+                                    <div class="zone-label" style="background-color:#b7791f;">Drop Zone Peralihan</div>
+                                </div>
+                                <div class="zone" id="zone-australis" ondragover="allowDrop(event)" ondragleave="dragLeave(event)" ondrop="handleDrop(event, 'australis')">
+                                    <div class="dropped-flora-container" id="container-australis"></div>
+                                    <div class="zone-label" style="background-color:#2b6cb0;">Drop Zone Australis</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kotak Herbarium Panel -->
+                    <div class="herbarium-panel">
+                        <div class="herbarium-title">Kotak Herbarium Spesimen</div>
+                        <div class="flora-pool" id="herbarium-pool">
+                            <div class="flora-item" id="flora-rafflesia" draggable="true" ondragstart="handleDragStart(event, 'rafflesia', 'asiatis')">
+                                <div class="flora-icon" style="background-color:#fed7d7; color:#c53030;">🌺</div>
+                                <div class="flora-name">Rafflesia arnoldii</div>
+                            </div>
+                            <div class="flora-item" id="flora-cendana" draggable="true" ondragstart="handleDragStart(event, 'cendana', 'peralihan')">
+                                <div class="flora-icon" style="background-color:#feebc8; color:#9c4221;">🪵</div>
+                                <div class="flora-name">Kayu Cendana</div>
+                            </div>
+                            <div class="flora-item" id="flora-matoa" draggable="true" ondragstart="handleDragStart(event, 'matoa', 'australis')">
+                                <div class="flora-icon" style="background-color:#e2e8f0; color:#2d3748;">🌳</div>
+                                <div class="flora-name">Pohon Matoa</div>
+                            </div>
+                            <div class="flora-item" id="flora-kantong" draggable="true" ondragstart="handleDragStart(event, 'kantong', 'asiatis')">
+                                <div class="flora-icon" style="background-color:#d7fbb5; color:#2f5e05;">🪴</div>
+                                <div class="flora-name">Kantong Semar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: LKPD -->
+            <div id="tab-lkpd" class="tab-content">
+                <div class="lkpd-container">
+                    <div style="overflow-y: auto; max-height: 82%;">
+                        <table class="lkpd-table">
+                            <thead>
+                                <tr>
+                                    <th width="20%">Spesimen Flora</th>
+                                    <th width="20%">Zona Sebaran Valid</th>
+                                    <th width="40%">Karakteristik Adaptasi Morfologi / Fisiologi (Fase F)</th>
+                                    <th width="15%">Status IUCN</th>
+                                    <th width="5%">Hasil</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Rafflesia arnoldii</strong></td>
+                                    <td><span id="lkpd-zone-rafflesia">- Belum Disimulasikan -</span></td>
+                                    <td>
+                                        <select class="lkpd-select" id="ans-adaptasi-rafflesia">
+                                            <option value="">-- Pilih Karakteristik --</option>
+                                            <option value="1">Menyimpan cadangan pati melimpah pada empulur batang besar</option>
+                                            <option value="2">Parasit obligat tanpa akar/daun, mengeluarkan bau busuk penarik lalat</option>
+                                            <option value="3">Hemiparasit akar pembentuk minyak aromatik konsentrasi tinggi</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="lkpd-select" id="ans-iucn-rafflesia">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="CR">Kritis (CR)</option>
+                                            <option value="LC">Berisiko Rendah (LC)</option>
+                                        </select>
+                                    </td>
+                                    <td class="feedback-cell" id="fb-rafflesia">-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kayu Cendana</strong></td>
+                                    <td><span id="lkpd-zone-cendana">- Belum Disimulasikan -</span></td>
+                                    <td>
+                                        <select class="lkpd-select" id="ans-adaptasi-cendana">
+                                            <option value="">-- Pilih Karakteristik --</option>
+                                            <option value="1">Hemiparasit akar pada inang hulu, toleran kekeringan sabana NTT</option>
+                                            <option value="2">Kantong daun modifikasi penangkap dan pencerna serangga nitrogen</option>
+                                            <option value="3">Hutan rawa basah pembentuk batang serat pati karbohidrat</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="lkpd-select" id="ans-iucn-cendana">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="VU">Rentan (VU)</option>
+                                            <option value="LC">Berisiko Rendah (LC)</option>
+                                        </select>
+                                    </td>
+                                    <td class="feedback-cell" id="fb-cendana">-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pohon Matoa</strong></td>
+                                    <td><span id="lkpd-zone-matoa">- Belum Disimulasikan -</span></td>
+                                    <td>
+                                        <select class="lkpd-select" id="ans-adaptasi-matoa">
+                                            <option value="">-- Pilih Karakteristik --</option>
+                                            <option value="1">Akar napas kuat di area payau pesisir pantai</option>
+                                            <option value="2">Pohon kanopi tinggi dengan struktur buah eksokarp keras adaptasi hutan hujan Papua</option>
+                                            <option value="3">Batang berongga besar penampung air cadangan musim kemarau</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="lkpd-select" id="ans-iucn-matoa">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="LC">Berisiko Rendah (LC)</option>
+                                            <option value="EN">Genting (EN)</option>
+                                        </select>
+                                    </td>
+                                    <td class="feedback-cell" id="fb-matoa">-</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Kantong Semar</strong></td>
+                                    <td><span id="lkpd-zone-kantong">- Belum Disimulasikan -</span></td>
+                                    <td>
+                                        <select class="lkpd-select" id="ans-adaptasi-kantong">
+                                            <option value="">-- Pilih Karakteristik --</option>
+                                            <option value="1">Modifikasi daun kantong berkutikula licin berisi enzim protease penyerap protein</option>
+                                            <option value="2">Reduksi total klorofil tubuh mengandalkan inang utama sepenuhnya</option>
+                                            <option value="3">Menggugurkan seluruh daun saat memasuki cekaman kering musiman</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class="lkpd-select" id="ans-iucn-kantong">
+                                            <option value="">-- Pilih --</option>
+                                            <option value="VU">Rentan / Dilindungi (VU)</option>
+                                            <option value="CR">Kritis (CR)</option>
+                                        </select>
+                                    </td>
+                                    <td class="feedback-cell" id="fb-kantong">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="lkpd-actions">
+                        <div class="lkpd-score" id="lkpd-score-display">Skor Analisis Evaluasi: 0 / 100</div>
+                        <button class="btn-check" onclick="checkLKPD()">Validasi Lembar Kerja</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: PENGEMBANG -->
+            <div id="tab-pengembang" class="tab-content">
+                <div class="dev-container">
+                    <div class="dev-card">
+                        <img src="profil.jpg" alt="Profil Domina Edita Rahalus" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; object-position: top; margin: 0 auto 16px auto; box-shadow: 0 4px 10px rgba(45,106,79,0.3); display: block; border: 3px solid #52b788;">
+                        <h2 style="font-size: 1.3rem;">Domina Edita Rahalus, S.Pd., Gr.</h2>
+                        <h4 style="margin-top: 5px;">Pengembang V-Flora Virtual Lab v1.0</h4>
+                        <p style="margin-top: 12px;">Dikembangkan khusus untuk memfasilitasi pemahaman tingkat tinggi siswa SMA kelas XI/XII mengenai keanekaragaman, adaptasi fisiologis/morfologis, serta pelestarian flora endemik di Indonesia sesuai Kurikulum Merdeka.</p>
+                        <p style="margin-top: 12px; font-weight: bold; color:#4a5568;">Teknologi: HTML5, CSS Grid, Vanilla Javascript, Web Audio API.</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER CONTROLS GLOBAL -->
+        <footer>
+            <div class="footer-left">
+                <button class="btn-footer btn-reset" onclick="resetLab()">🔄 Reset Simulasi</button>
+                <button class="btn-footer btn-audio" id="audio-toggle-btn" onclick="toggleAudio()">🔊 Suara: AKTIF</button>
+            </div>
+            <div class="live-score-box">
+                Progress Penempatan: <span id="live-score">0</span> / 4 Flora
+            </div>
+        </footer>
+
+        <!-- Toast Notifikasi Popup -->
+        <div class="toast" id="toast-notif">📢 Notifikasi Lab</div>
+    </div>
+
+    <!-- AUDIO SYNTHESIS & LOGIC CORE SCRIPT -->
+    <script>
+        // WEB AUDIO API - Synth Efek Suara Tanpa File Eksternal
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playSound(type) {
+            initAudio();
+            if (isMuted || !audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            
+            if (type === 'click') {
+                // Short digital click sound
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(800, now);
+                gain.gain.setValueAtTime(0.05, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } 
+            else if (type === 'success') {
+                // Happy chime sound
+                [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                    let osc = audioCtx.createOscillator();
+                    let gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + (idx * 0.06));
+                    gain.gain.setValueAtTime(0.04, now + (idx * 0.06));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (idx * 0.06) + 0.3);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + (idx * 0.06));
+                    osc.stop(now + (idx * 0.06) + 0.3);
+                });
+            } 
+            else if (type === 'fail') {
+                // Low buzz error sound
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(130, now);
+                osc.frequency.linearRampToValueAtTime(90, now + 0.25);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.linearRampToValueAtTime(0.001, now + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+            else if (type === 'reset') {
+                // Nice swoosh up
+                let osc = audioCtx.createOscillator();
+                let gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(200, now);
+                osc.frequency.exponentialRampToValueAtTime(600, now + 0.3);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.linearRampToValueAtTime(0.001, now + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            }
+        }
+
+        function toggleAudio() {
+            isMuted = !isMuted;
+            const btn = document.getElementById('audio-toggle-btn');
+            if (isMuted) {
+                btn.innerHTML = "🔇 Suara: MATI";
+                btn.style.backgroundColor = "#edf2f7";
+            } else {
+                btn.innerHTML = "🔊 Suara: AKTIF";
+                btn.style.backgroundColor = "white";
+                playSound('click');
+            }
+        }
+
+        // NAVIGATION TABS LOGIC
+        function switchTab(tabId) {
+            playSound('click');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Find appropriate button based on onclick string
+            const eventBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+            if (eventBtn) eventBtn.classList.add('active');
+            
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        // DRAG AND DROP SIMULATION LOGIC
+        let draggedFloraId = null;
+        let draggedTargetZone = null;
+
+        const floraData = {
+            'rafflesia': { name: 'Rafflesia arnoldii', icon: '🌺', zone: 'asiatis', label: 'Asiatis' },
+            'cendana': { name: 'Kayu Cendana', icon: '🪵', zone: 'peralihan', label: 'Peralihan' },
+            'matoa': { name: 'Pohon Matoa', icon: '🌳', zone: 'australis', label: 'Australis' },
+            'kantong': { name: 'Kantong Semar', icon: '🪴', zone: 'asiatis', label: 'Asiatis' }
+        };
+
+        let placementScore = 0;
+        let simulationState = {
+            rafflesia: false,
+            cendana: false,
+            matoa: false,
+            kantong: false
+        };
+
+        function handleDragStart(e, id, correctZone) {
+            initAudio();
+            draggedFloraId = id;
+            draggedTargetZone = correctZone;
+            e.dataTransfer.setData('text/plain', id);
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function dragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e, droppedZone) {
+            e.preventDefault();
+            const zoneElement = e.currentTarget;
+            zoneElement.classList.remove('dragover');
+
+            if (droppedZone === draggedTargetZone) {
+                // Correct placement
+                if (!simulationState[draggedFloraId]) {
+                    simulationState[draggedFloraId] = true;
+                    placementScore++;
+                    document.getElementById('live-score').innerText = placementScore;
+                    
+                    // Hide original element from pool
+                    document.getElementById(`flora-${draggedFloraId}`).style.visibility = 'hidden';
+                    
+                    // Append item badge to corresponding map zone container
+                    const targetContainer = document.getElementById(`container-${droppedZone}`);
+                    const badge = document.createElement('div');
+                    badge.className = 'dropped-badge';
+                    badge.innerHTML = `<span>${floraData[draggedFloraId].icon}</span> ${floraData[draggedFloraId].name}`;
+                    targetContainer.appendChild(badge);
+
+                    // Sync to LKPD Column 2
+                    const lkpdZoneLabel = document.getElementById(`lkpd-zone-${draggedFloraId}`);
+                    lkpdZoneLabel.innerText = floraData[draggedFloraId].label;
+                    lkpdZoneLabel.style.color = '#2d6a4f';
+                    lkpdZoneLabel.style.fontWeight = 'bold';
+
+                    playSound('success');
+                    showToast(`✅ Berhasil! ${floraData[draggedFloraId].name} terdistribusi di Zona ${floraData[draggedFloraId].label}.`);
+                }
+            } else {
+                // Wrong placement
+                playSound('fail');
+                showToast(`❌ Salah! Karakteristik fisik tanaman tidak cocok dengan ekoregion Zona ${droppedZone.toUpperCase()}.`);
+            }
+        }
+
+        // LKPD EVALUATION LOGIC
+        const lkpdAnswers = {
+            rafflesia: { adaptasi: '2', iucn: 'CR' },
+            cendana: { adaptasi: '1', iucn: 'VU' },
+            matoa: { adaptasi: '2', iucn: 'LC' },
+            kantong: { adaptasi: '1', iucn: 'VU' }
+        };
+
+        function checkLKPD() {
+            let correctCount = 0;
+            let keys = Object.keys(lkpdAnswers);
+
+            keys.forEach(key => {
+                const userAdaptasi = document.getElementById(`ans-adaptasi-${key}`).value;
+                const userIucn = document.getElementById(`ans-iucn-${key}`).value;
+                const feedbackCell = document.getElementById(`fb-${key}`);
+
+                if (!simulationState[key]) {
+                    feedbackCell.innerText = 'Selesaikan peta dulu';
+                    feedbackCell.className = 'feedback-cell status-incorrect';
+                    return;
+                }
+
+                if (userAdaptasi === lkpdAnswers[key].adaptasi && userIucn === lkpdAnswers[key].iucn) {
+                    feedbackCell.innerText = '🟢 Benar';
+                    feedbackCell.className = 'feedback-cell status-correct';
+                    correctCount++;
+                } else {
+                    feedbackCell.innerText = '🔴 Salah';
+                    feedbackCell.className = 'feedback-cell status-incorrect';
+                }
+            });
+
+            const finalScore = Math.round((correctCount / keys.length) * 100);
+            document.getElementById('lkpd-score-display').innerText = `Skor Analisis Evaluasi: ${finalScore} / 100`;
+            
+            if (finalScore === 100) {
+                playSound('success');
+                showToast("🏆 Fantastis! Analisis Fase F kamu sempurna (100).");
+            } else {
+                playSound('fail');
+                showToast("⚠️ Ada jawaban kurang tepat. Tinjau kembali adaptasi & status konservasi.");
+            }
+        }
+
+        // RESET LAB STATE
+        function resetLab() {
+            playSound('reset');
+            
+            // Reset Simulation state
+            placementScore = 0;
+            document.getElementById('live-score').innerText = '0';
+            simulationState = { rafflesia: false, cendana: false, matoa: false, kantong: false };
+            
+            // Clear dropped badges inside map
+            document.getElementById('container-asiatis').innerHTML = '';
+            document.getElementById('container-peralihan').innerHTML = '';
+            document.getElementById('container-australis').innerHTML = '';
+            
+            // Show all source items back
+            document.querySelectorAll('.flora-item').forEach(item => {
+                item.style.visibility = 'visible';
+            });
+
+            // Reset LKPD inputs and text elements
+            document.querySelectorAll('.lkpd-select').forEach(select => select.value = '');
+            document.querySelectorAll('.feedback-cell').forEach(cell => cell.innerText = '-');
+            document.getElementById('lkpd-score-display').innerText = 'Skor Analisis Evaluasi: 0 / 100';
+            
+            ['rafflesia', 'cendana', 'matoa', 'kantong'].forEach(key => {
+                document.getElementById(`lkpd-zone-${key}`).innerText = '- Belum Disimulasikan -';
+                document.getElementById(`lkpd-zone-${key}`).style.color = '#2d3748';
+                document.getElementById(`lkpd-zone-${key}`).style.fontWeight = 'normal';
+            });
+
+            showToast("🔄 Seluruh data lab maya berhasil disetel ulang ke kondisi awal.");
+        }
+
+        // TOAST NOTIFICATION UTILITY
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notif');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
